@@ -4,6 +4,18 @@ A lightweight, dark-mode Windows desktop application built with **Rust**, **Taur
 
 ---
 
+## Current Release — `v1.0.0` (Windows x64)
+
+- **Build Date**: `2026-12-25`
+- **Target**: Windows x86_64 (`x86_64-pc-windows-gnu`, WebView2 `embedBootstrapper`)
+- **Release Artifacts**:
+  - **Windows Installer (`.exe`)**: [`src-tauri/target/release/bundle/nsis/XTV_1.0.0_x64-setup.exe`](src-tauri/target/release/bundle/nsis/XTV_1.0.0_x64-setup.exe) (`4.25 MiB` / `4,459,034` bytes)
+  - **Standalone Portable Executable**: [`src-tauri/target/release/xtv.exe`](src-tauri/target/release/xtv.exe) (`6.56 MiB` / `6,879,232` bytes)
+
+> No dev server or runtime dependencies are required—run `XTV_1.0.0_x64-setup.exe` to install, or launch `xtv.exe` directly.
+
+---
+
 ## Features
 
 - **Dark Cinema UI**: Distraction-free `#08090C` video stage, collapsible channel/category guide, live connection status pill (`Online` / `Reconnecting` / `Offline`), and auto-hiding controls in fullscreen.
