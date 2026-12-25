@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Setup Rust (MSVC)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "src-tauri -> target"
+
+      - name: Install frontend dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build and publish Tauri release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "XTV ${{ github.ref_name }}"
+          releaseBody: |
+            ### XTV ${{ github.ref_name }} (Windows x64)
+
+            Private LAN TV & media stream desktop client.
+
+            #### Downloads
+            - **NSIS Installer (`.exe`)**: Recommended for most users (`XTV_*_x64-setup.exe`)
+            - **MSI Installer (`.msi`)**: Enterprise / Windows Installer package
+          releaseDraft: false
+          prerelease: false
+          args: --target x86_64-pc-windows-msvc
